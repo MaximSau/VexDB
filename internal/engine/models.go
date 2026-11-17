@@ -2,18 +2,21 @@ package engine
 
 import "sync"
 
+type ContentType uint8
+type MethricType uint8
+
 // константные типы данных для декода из ячейки
 const (
-	ByteContentType   = 0
-	StringContentType = 1
-	PhotoContentType  = 2
-	JsonContentType   = 3
+	ByteContentType ContentType = iota + 1
+	StringContentType
+	PhotoContentType
+	JsonContentType
 )
 
 //тип метрик для поиска сходства между векторами
 const (
-	MethricTypeCosine = 0
-	MethricTypeL2     = 1
+	MethricTypeCosine MethricType = iota + 1
+	MethricTypeL2
 )
 
 //структура вектора, срез чисел с плавающей точкой,как правило от -1 до 1, бывают искл.
