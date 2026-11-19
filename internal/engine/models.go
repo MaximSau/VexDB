@@ -3,7 +3,7 @@ package engine
 import "sync"
 
 type ContentType uint8
-type MethricType uint8
+type MetricType uint8
 
 // константные типы данных для декода из ячейки
 const (
@@ -15,8 +15,8 @@ const (
 
 //тип метрик для поиска сходства между векторами
 const (
-	MethricTypeCosine MethricType = iota + 1
-	MethricTypeL2
+	MetricTypeCosine MetricType = iota + 1
+	MetricTypeL2
 )
 
 //структура вектора, срез чисел с плавающей точкой,как правило от -1 до 1, бывают искл.
@@ -26,7 +26,7 @@ type vector []float32
 
 // структура ячейки коллекции
 type Record struct {
-	Vector      vector         //вектор n-мерности, обычно соответствует данным, позволяет быстро искать совпадения, будет нормализован
+	Vector      vector         //вектор Collection.VectorSize-мерности, обычно соответствует данным, позволяет быстро искать совпадения, будет нормализован
 	Content     []byte         //сами данные
 	Meta        map[string]any // (опционально) метаданные для фильтрации
 	Id          string         // id ячейки, НЕ ПУТАТЬ С ИНДЕКСОМ ЯЧЕЙКИ! поступает во время запроса на создание ячейки
@@ -35,11 +35,11 @@ type Record struct {
 
 // структура коллекции
 type Collection struct {
-	Mu          sync.RWMutex // мьютекс для избежания конфликтов записи и чтения
-	Records     []Record     // слайс записей
-	Name        string
-	VectorSize  uint16 // мерность векторов для коллекции, в коллекцию можно добавлять данные только той мерности, которая указана в этом параметре
-	MethricType uint8  //тип метрики совпадения векторов
+	Mu         sync.RWMutex // мьютекс для избежания конфликтов записи и чтения
+	Records    []Record     // слайс записей
+	Name       string
+	VectorSize uint16     // мерность векторов для коллекции, в коллекцию можно добавлять данные только той мерности, которая указана в этом параметре
+	MetricType MetricType //тип метрики совпадения векторов
 }
 
 type Database struct {
