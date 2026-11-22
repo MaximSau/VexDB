@@ -3,7 +3,7 @@ package engine
 import "math"
 
 // длинна вектора, квадррат суммы элементов вектора
-func Magnitude(vec vector) float32 {
+func Magnitude(vec Vector) float32 {
 	var sumSquares float64
 	for _, elem := range vec {
 		sumSquares += float64(elem * elem)
@@ -15,9 +15,9 @@ func Magnitude(vec vector) float32 {
 }
 
 //функция нормализации вектора
-func VectorNormalize(vec vector) vector {
+func VectorNormalize(vec Vector) Vector {
 	magnitude := Magnitude(vec)
-	resVec := make(vector, len(vec))
+	resVec := make(Vector, len(vec))
 	if magnitude == 1.0 {
 		return vec
 	}
@@ -30,7 +30,7 @@ func VectorNormalize(vec vector) vector {
 
 //поиск совпадений засчет скалярного произведения, но тк векторы нормализованы, то знаминатель всегда равен 1
 // длина векторов на входе строго равна между собой
-func CalcCosineScore(vec1, vec2 vector) float32 {
+func CalcCosineScore(vec1, vec2 Vector) float32 {
 	var score float32
 
 	//хак для компилятора, чтобы он убедился что массивы имеют нужную длинну
@@ -45,6 +45,6 @@ func CalcCosineScore(vec1, vec2 vector) float32 {
 }
 
 //иная метрика через евклидово расстояние, чем ближе к нулю, чем больше совпадение
-func CalcL2Score(vec1, vec2 vector) float32 {
+func CalcL2Score(vec1, vec2 Vector) float32 {
 	return 2 - 2*CalcCosineScore(vec1, vec2)
 }
