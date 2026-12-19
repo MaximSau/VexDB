@@ -35,20 +35,18 @@ type Record struct {
 
 // структура коллекции
 type Collection struct {
-	mu      sync.RWMutex // мьютекс для избежания конфликтов записи и чтения
-	records []*Record    // слайс записей
-
-	//TODO: сделать мапу вместо слайса, чтобы хранить ключ -> запись
-
-	Name       string
-	VectorSize uint16     // мерность векторов для коллекции, в коллекцию можно добавлять данные только той мерности, которая указана в этом параметре
-	MetricType MetricType //тип метрики совпадения векторов
+	mu          sync.RWMutex       // мьютекс для избежания конфликтов записи и чтения
+	records     map[string]*Record // мапа записей вида записей айди -> ключ
+	recordSlice []*Record
+	Name        string
+	VectorSize  uint16     // мерность векторов для коллекции, в коллекцию можно добавлять данные только той мерности, которая указана в этом параметре
+	MetricType  MetricType //тип метрики совпадения векторов
 }
 
 type Database struct {
 	mu sync.RWMutex // мьютекс для избежания конфликтов записи и чтения
 
-	Collections []*Collection //TODO: сделать мапу вместо слайса, чтобы хранить ключ -> коллекция
+	collections map[string]*Collection //TODO: сделать мапу вместо слайса, чтобы хранить ключ -> коллекция
 
 	Config *DatabaseConfig //  конфиг для бд с данными
 }
